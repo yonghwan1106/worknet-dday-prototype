@@ -1,0 +1,215 @@
+:root {
+  --navy: #102e4a;
+  --blue: #1f6fb2;
+  --teal: #18a0a6;
+  --ink: #16202e;
+  --sub: #5b6b7d;
+  --line: #dde5ee;
+  --bg: #f4f7fb;
+  --card: #ffffff;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Pretendard Variable", Pretendard, "Malgun Gothic", "맑은 고딕", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+/* ── 헤더 ── */
+header {
+  background: linear-gradient(135deg, var(--navy) 0%, #16456b 60%, #1a608f 100%);
+  color: #fff;
+  padding: 26px 28px 0;
+}
+.head-inner { max-width: 1180px; margin: 0 auto; }
+.brand-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.logo {
+  background: #fff; color: var(--navy);
+  font-weight: 900; font-size: 15px;
+  padding: 6px 13px; border-radius: 9px;
+}
+h1 { font-size: 20px; margin: 0; font-weight: 800; letter-spacing: -0.3px; }
+.badges { display: flex; gap: 7px; margin-top: 11px; flex-wrap: wrap; }
+.badge {
+  font-size: 11.5px; font-weight: 700;
+  padding: 3px 11px; border-radius: 999px;
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3);
+}
+.badge.warn { background: #f59e0b; border-color: #f59e0b; color: #1f2937; }
+.tagline { margin: 9px 0 0; font-size: 13.5px; color: #c8dcef; max-width: 880px; }
+
+.tabs { display: flex; gap: 4px; margin-top: 18px; }
+.tab-btn {
+  border: none; cursor: pointer; font-family: inherit;
+  background: rgba(255,255,255,.1); color: #cfe2f3;
+  font-size: 13px; font-weight: 700;
+  padding: 10px 18px; border-radius: 11px 11px 0 0;
+}
+.tab-btn.on { background: var(--bg); color: var(--navy); }
+
+/* ── KPI ── */
+.kpis {
+  max-width: 1180px; margin: 18px auto 0; padding: 0 28px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+}
+.kpi-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 13px;
+  padding: 13px 16px 11px;
+  box-shadow: 0 3px 10px rgba(15,42,67,.06);
+}
+.kpi-card b { font-size: 23px; font-weight: 800; color: var(--navy); }
+.kpi-card span { display: block; font-size: 11.5px; color: var(--sub); margin-top: 1px; }
+
+/* ── 본문 ── */
+main { max-width: 1180px; margin: 16px auto 0; padding: 0 28px 40px; }
+.tab-page { display: none; }
+.tab-page.show { display: block; }
+
+.page-head { display: flex; align-items: center; justify-content: space-between; margin: 8px 0 12px; }
+.page-head h2 { font-size: 16px; font-weight: 800; color: var(--navy); margin: 0; }
+.alert-pill {
+  background: #fef2f2; color: #dc2626; border: 1px solid #fecaca;
+  font-size: 12px; font-weight: 800; padding: 4px 13px; border-radius: 999px;
+}
+
+/* 지원 카드 */
+#app-cards { display: flex; flex-direction: column; gap: 11px; }
+.app-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 13px;
+  padding: 15px 18px;
+}
+.app-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+.app-co { display: block; font-size: 14.5px; font-weight: 800; color: var(--navy); }
+.app-title { display: block; font-size: 13px; color: #33445a; margin-top: 1px; }
+.app-meta { display: block; font-size: 11.5px; color: var(--sub); margin-top: 2px; }
+.status-chip {
+  flex: 0 0 auto; font-size: 12px; font-weight: 800;
+  padding: 4px 12px; border-radius: 999px; border: 1px solid;
+  white-space: nowrap;
+}
+.app-due {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  margin-top: 11px; padding-top: 10px; border-top: 1px dashed var(--line);
+  font-size: 12.5px; color: #33445a; flex-wrap: wrap;
+}
+.app-due b { color: var(--navy); }
+.due-note { font-size: 11.5px; color: var(--sub); }
+.due-note.ok { color: #047857; font-weight: 700; }
+.due-note.warn { color: #b45309; font-weight: 700; }
+.report-btn {
+  font-family: inherit; cursor: pointer;
+  background: #dc2626; color: #fff; border: none;
+  font-size: 12.5px; font-weight: 800;
+  padding: 8px 16px; border-radius: 9px;
+  box-shadow: 0 2px 8px rgba(220,38,38,.3);
+}
+.report-btn:hover { background: #b91c1c; }
+
+.flow-box {
+  margin-top: 10px; background: #f8fafc; border: 1px solid var(--line);
+  border-radius: 10px; padding: 10px 14px;
+}
+.flow-step { font-size: 12px; color: #33445a; padding: 3px 0; }
+.flow-done {
+  margin-top: 8px; font-size: 12.5px; font-weight: 700; color: #047857;
+  background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 9px;
+  padding: 8px 12px;
+}
+
+/* 대시보드 */
+.dash-note {
+  font-size: 12px; color: var(--sub); background: #fff;
+  border: 1px solid var(--line); border-left: 3.5px solid var(--teal);
+  border-radius: 9px; padding: 9px 13px; margin-bottom: 13px;
+}
+.co-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 13px; overflow: hidden; border: 1px solid var(--line); }
+.co-table th {
+  text-align: left; font-size: 11.5px; color: var(--sub);
+  background: #f8fafc; padding: 10px 14px; border-bottom: 1.5px solid var(--line);
+}
+.co-table td { padding: 11px 14px; border-bottom: 1px solid #edf2f8; font-size: 13px; vertical-align: middle; }
+.co-sub { display: block; font-size: 11px; color: var(--sub); font-weight: 400; }
+.bar {
+  display: inline-block; vertical-align: middle;
+  width: 110px; height: 9px; background: #edf2f8; border-radius: 999px; overflow: hidden;
+}
+.bar i { display: block; height: 100%; border-radius: 999px; }
+.bar-val { font-size: 12px; font-weight: 700; color: var(--navy); margin-left: 8px; }
+.co-table .num { font-weight: 700; }
+.grade-pill {
+  display: inline-block; color: #fff; font-weight: 900; font-size: 13px;
+  width: 30px; height: 30px; border-radius: 9px;
+  text-align: center; line-height: 30px;
+}
+
+/* 공고 등록 데모 */
+.emp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.emp-form, .emp-right {
+  background: #fff; border: 1px solid var(--line); border-radius: 13px; padding: 18px 20px;
+}
+.emp-form h3, .emp-right h3 {
+  margin: 0 0 12px; font-size: 14px; font-weight: 800; color: var(--navy);
+  border-left: 3.5px solid var(--teal); padding-left: 8px;
+}
+.field { margin-bottom: 12px; }
+.field label { display: block; font-size: 12px; font-weight: 700; color: #33445a; margin-bottom: 4px; }
+.field input, .field select {
+  width: 100%; font-family: inherit; font-size: 13px;
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px;
+  background: #fff; color: var(--ink);
+}
+.field.new {
+  background: #eff6ff; border: 1.5px dashed var(--blue);
+  border-radius: 11px; padding: 11px 13px;
+}
+.field.new label { color: var(--blue); }
+.new-tag {
+  display: inline-block; background: var(--blue); color: #fff;
+  font-size: 9.5px; font-weight: 800; border-radius: 5px;
+  padding: 1px 7px; margin-left: 6px; vertical-align: 1px;
+}
+.api-note { font-size: 11.3px; color: var(--sub); margin: 4px 0 0; }
+.preview-card {
+  background: #f8fafc; border: 1px solid var(--line); border-radius: 11px; padding: 13px 16px;
+}
+.preview-label { display: block; font-size: 10.5px; font-weight: 800; color: var(--teal); margin-bottom: 6px; }
+.preview-card p { margin: 4px 0; font-size: 13.5px; }
+.preview-sub { font-size: 11.5px !important; color: var(--sub); }
+.emp-warn {
+  font-size: 12px; font-weight: 700; color: #b45309;
+  background: #fffbeb; border: 1px solid #fde68a; border-radius: 9px;
+  padding: 8px 12px; margin: 0 0 10px;
+}
+#emp-preview i { font-size: 12px; color: var(--sub); }
+
+/* 방법론 */
+.method { margin-top: 26px; }
+.method h2 { font-size: 16.5px; font-weight: 800; color: var(--navy); margin: 0 0 13px; }
+.method-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+.method-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 13px;
+  padding: 16px 18px;
+}
+.method-card h3 { margin: 0 0 7px; font-size: 13.5px; font-weight: 800; color: var(--blue); }
+.method-card p, .method-card li { font-size: 12.3px; color: #33445a; margin: 0; }
+.method-card ul { margin: 4px 0 0; padding-left: 17px; }
+
+/* 푸터 */
+footer {
+  border-top: 1px solid var(--line); background: #fff;
+  margin-top: 36px; padding: 22px 28px 30px;
+}
+.foot-inner { max-width: 1180px; margin: 0 auto; font-size: 11.8px; color: var(--sub); }
+.foot-inner b { color: var(--navy); }
+.foot-inner p { margin: 3px 0; }
+
+@media (max-width: 880px) {
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .emp-grid { grid-template-columns: 1fr; }
+  .method-grid { grid-template-columns: 1fr; }
+  .tabs { flex-wrap: wrap; }
+  .bar { width: 70px; }
+}

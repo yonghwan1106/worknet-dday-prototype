@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>채용결과 통보예정일 공시제 — 워크넷 D-day 알림·미통보 신고 데모</title>
+<meta name="description" content="워크넷 채용공고에 '결과 통보 예정일'을 공시하고 D-day 자동알림·미통보 원클릭 신고·기업별 통보 신뢰도로 깜깜이 채용을 신규 입법 없이 해소하는 프로토타입">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102e4a'/%3E%3Ccircle cx='16' cy='14' r='7' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Cpath d='M16 10v4l3 2' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M8 26h16' stroke='%2318a0a6' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="head-inner">
+    <div class="brand-row">
+      <span class="logo">통보일 공시제</span>
+      <h1>채용결과 통보예정일 공시제 — 워크넷 D-day 알림·미통보 신고 데모</h1>
+    </div>
+    <div class="badges">
+      <span class="badge">국민생각함 정책 아이디어 공모전 실증 프로토타입</span>
+      <span class="badge">워크넷 채용정보 OpenAPI(3038225) 구조 기반</span>
+      <span class="badge warn">⚠ 시연용 표본 데이터 (기업명·수치 모두 가상)</span>
+    </div>
+    <p class="tagline">
+      채용절차법 제10조의 통보의무는 직접 제재가 없어 권고에 그칩니다.
+      본 데모는 처벌 신설 없이 — 통보예정일 공시 → D-day 자동알림 → 미통보 원클릭 신고(본인 지원이력 자동 대조)
+      → 기업별 통보 신뢰도 통계 공개 — 의 행정 레버 4단계가 실제로 작동하는 모습을 보여줍니다.
+    </p>
+    <div class="tabs">
+      <button class="tab-btn on" data-tab="my">① 내 지원현황 (구직자)</button>
+      <button class="tab-btn" data-tab="dash">② 기업별 통보 신뢰도</button>
+      <button class="tab-btn" data-tab="emp">③ 공고 등록 (기업·필드 신설)</button>
+    </div>
+  </div>
+</header>
+
+<div class="kpis">
+  <div class="kpi-card"><b id="kpi-write">-</b><span>KPI 1 · 통보예정일 기재율</span></div>
+  <div class="kpi-card"><b id="kpi-ontime">-</b><span>KPI 2 · 예정일 내 통보율</span></div>
+  <div class="kpi-card"><b id="kpi-resolve">-</b><span>KPI 3 · 미통보 신고 처리율</span></div>
+  <div class="kpi-card"><b id="kpi-myreports">-</b><span>내 미통보 신고 (개별 비공개)</span></div>
+</div>
+
+<main>
+  <div class="tab-page show" id="page-my">
+    <div class="page-head">
+      <h2>김지원 님의 워크넷 지원 이력 — 기준일 2026.6.11</h2>
+      <span class="alert-pill">D-day·경과 알림 <b id="alert-count">-</b>건</span>
+    </div>
+    <div id="app-cards"></div>
+  </div>
+
+  <div class="tab-page" id="page-dash">
+    <div class="page-head"><h2>기업별 결과 통보 신뢰도 (시범 표본)</h2></div>
+    <p class="dash-note">
+      일정 표본·기간이 쌓인 뒤 <b>통계 형태로만</b> 공개합니다. 개별 미확정 신고는 비공개로 하여
+      명예·영업 관련 불이익을 방지하고, 기업에는 소명·이의 절차를 보장합니다.
+      통보율 우수기업은 청년일자리 강소기업 선정·채용지원금 심사 가점(2차 확대분)과 연계합니다.
+    </p>
+    <table class="co-table">
+      <thead>
+        <tr><th>기업</th><th>통보예정일 기재율</th><th>예정일 내 통보율</th><th>미통보 신고</th><th>신뢰도</th></tr>
+      </thead>
+      <tbody id="co-rows"></tbody>
+    </table>
+  </div>
+
+  <div class="tab-page" id="page-emp">
+    <div class="page-head"><h2>워크넷 채용공고 등록 — '결과 통보 예정일' 필드 신설 시연</h2></div>
+    <div class="emp-grid">
+      <div class="emp-form">
+        <h3>공고 등록 양식 (기업 담당자 화면)</h3>
+        <div class="field">
+          <label>공고명</label>
+          <input type="text" value="품질관리 사원 채용 (QC)" readonly>
+        </div>
+        <div class="field">
+          <label>접수 마감일</label>
+          <input type="date" id="emp-closing" value="2026-06-30">
+        </div>
+        <div class="field new">
+          <label>결과 통보 예정일 <span class="new-tag">신설</span></label>
+          <input type="date" id="emp-due" value="2026-07-07">
+          <p class="api-note">현행 OpenAPI 3038225 응답 항목에는 회사명·마감일자·등록일자·채용정보URL만 있고
+          결과 통보일 필드가 없습니다 — 등록양식·API 응답 모두에 본 필드를 신설합니다.</p>
+        </div>
+      </div>
+      <div class="emp-right">
+        <h3>등록 시 자동 검증 + 구직자 화면 미리보기</h3>
+        <div id="emp-preview"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="method">
+    <h2>제도 설계 — 제안서 정의 그대로 구현</h2>
+    <div class="method-grid">
+      <div class="method-card">
+        <h3>① 법적 공백</h3>
+        <p>채용절차법 제10조(채용 여부 고지 의무)는 제17조 과태료 어디에도 포함되지 않아
+        직접 제재가 없습니다. 2024년 상반기 점검에서도 통보의무 위반은 개선 권고 45건에 그쳤습니다.</p>
+        <ul>
+          <li>처벌 신설 입법은 21대 국회 임기만료 폐기</li>
+          <li>본안은 입법 없이 작동하는 행정 레버</li>
+        </ul>
+      </div>
+      <div class="method-card">
+        <h3>② 무서류 자동검증</h3>
+        <p>미통보 신고는 워크넷 내 <b>본인 지원이력(지원일·면접일)에 한정</b>해 자동 대조하므로
+        허위·중복 신고가 걸러지고 증빙 서류가 필요 없습니다. 개인정보는 목적 내 최소 처리,
+        기업에는 소명·이의 절차를 보장합니다.</p>
+      </div>
+      <div class="method-card">
+        <h3>③ 단계 분리 추진</h3>
+        <ul>
+          <li><b>1차(즉시)</b>: 워크넷 단독 — 필드 신설+D-day 알림+신고·신뢰도 대시보드</li>
+          <li><b>2차(협의)</b>: 청년일자리 강소기업·채용지원금 가점 (고용부·중기부 공동지침 개정)</li>
+          <li>효과 검증 후 시행령에 공시 근거 정비</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <p><b>채용통보 공시제 프로토타입</b> — 2026 국민생각함 정책 아이디어 공모전 (성인일반부) 제안 「채용결과 통보예정일 공시제」의 실증 가능성 시연용.</p>
+    <p>데이터 출처(실서비스 기준): 공공데이터포털 한국고용정보원 워크넷 채용정보 OpenAPI(데이터 3038225) · 워크넷 구직자 지원이력.</p>
+    <p>본 화면의 기업명·지원이력·통계는 <b>실데이터 구조를 따른 시연용 표본</b>이며 실제 기업·통계와 무관합니다. 실서비스 전환 시 워크넷 API 연동으로 동일 파이프라인이 작동합니다.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
